@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Menu, X, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
 import { saveContactInfoAction, type ContactFormData } from '@/app/actions';
+import { siteConfig } from '@/lib/site-config';
 import { smoothScrollTo } from '@/lib/smooth-scroll';
 import { useToast } from '@/hooks/use-toast';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
@@ -16,8 +17,8 @@ import { trackEvent } from '@/lib/gtag';
 const navLinks = [
   { name: 'Services', href: '#services' },
   { name: 'Products', href: '#products' },
-  { name: 'Founder', href: '/founder' },
   { name: 'Clients', href: '#clients' },
+  { name: 'Founder', href: '/founder' },
   { name: 'Blogs', href: '/blogs' },
   { name: 'Careers', href: '#careers' },
 ];
@@ -230,17 +231,15 @@ const Header = () => {
         formOpen
           ? `top-0 !w-full !rounded-none py-6 h-screen overflow-y-auto overscroll-contain !-translate-x-1/2 ${isDark ? 'bg-black text-white' : 'bg-white text-foreground'}`
           : scrolled
-            ? `top-0 !w-full !rounded-none py-3 !-translate-x-1/2 ${isDark ? 'bg-black/10 text-white backdrop-blur-md' : 'bg-white/85 text-foreground backdrop-blur-md'}`
-            : `top-4 rounded-2xl py-4 ${isDark ? 'bg-black text-white shadow-2xl' : 'bg-primary text-white'}`,
-        "[box-shadow:none!important]"
+            ? `top-0 !w-full !rounded-none border-b py-2.5 !-translate-x-1/2 ${isDark ? 'border-white/10 bg-black/80 text-white backdrop-blur-md' : 'border-border/70 bg-white/90 text-foreground backdrop-blur-md'}`
+            : `top-4 rounded-2xl border py-2.5 ${isDark ? 'border-white/10 bg-black text-white shadow-2xl' : 'border-border/80 bg-white/90 text-foreground shadow-[0_12px_36px_-26px_rgba(9,48,36,0.55)] backdrop-blur-md'}`,
       )}>
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between transition-all duration-500">
             <a href={pathname === '/' ? '#hero' : '/'} aria-label="Delvare home" className="flex items-center gap-3 group" onClick={() => { if (formOpen) setFormOpen(false); }}>
               <Logo 
                 compact={scrolled}
-                glow={!isDark && !scrolled && !formOpen}
-                light={isDark ? true : (!scrolled && !formOpen)} 
+                light={isDark} 
                 simple 
                 variant="header" 
                 className={cn("transition-all duration-500", formOpen && "scale-110")} 
@@ -253,12 +252,12 @@ const Header = () => {
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 px-5 py-2 rounded-full",
+                    "text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 px-4 py-2 rounded-full",
                     formOpen
-                      ? (isDark ? "text-primary hover:bg-white/10" : "text-primary hover:bg-secondary/50")
-                      : scrolled
-                        ? (isDark ? "text-white/80 hover:text-white" : "text-primary hover:bg-secondary/50")
-                        : "text-white/80 hover:text-white hover:bg-white/10"
+                      ? (isDark ? "text-primary hover:bg-white/10" : "text-primary-ink hover:bg-secondary/60")
+                      : isDark
+                        ? "text-white/75 hover:text-white hover:bg-white/10"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
                   )}
                   onClick={(e) => {
                     if (link.name === 'Careers') {
@@ -302,14 +301,9 @@ const Header = () => {
                   {!isDark && (
                     <Button
                       onClick={() => { trackStartNow(); toggleForm('contact'); }}
-                      className={cn(
-                        "h-10 px-6 rounded-lg font-black text-[10px] uppercase tracking-[0.1em] transition-all duration-500",
-                        !scrolled
-                          ? "bg-white text-primary hover:bg-white/90"
-                          : "bg-primary text-white hover:bg-primary/90"
-                      )}
+                      className="h-10 rounded-full bg-primary-ink px-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0a5f47]"
                     >
-                      Start Now
+                      Start a project
                     </Button>
                   )}
 
@@ -320,7 +314,7 @@ const Header = () => {
                     onClick={() => setMenuOpen(true)}
                     className={cn(
                       "lg:hidden transition-colors",
-                      scrolled ? (isDark ? "text-white" : "text-primary") : "text-white"
+                      isDark ? "text-white hover:bg-white/10" : "text-foreground hover:bg-secondary"
                     )}
                     aria-label="Open menu"
                   >
@@ -350,36 +344,54 @@ const Header = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
                   <div className="lg:col-span-5 space-y-8 lg:pr-16">
                     <div className="space-y-4">
-                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">{formType === 'contact' ? 'Get in Touch' : 'Join Us'}</span>
-                      <h2 className={cn("text-4xl md:text-5xl font-black tracking-tighter leading-none", isDark ? "text-white" : "text-foreground")}>
-                        {formType === 'contact' ? "Talk to Us." : "Join Our Team."}
+                      <span className={cn("text-[10px] font-semibold uppercase tracking-[0.3em]", isDark ? 'text-primary' : 'text-primary-ink')}>{formType === 'contact' ? 'Get in touch' : 'Join us'}</span>
+                      <h2 className={cn("text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-none", isDark ? "text-white" : "text-foreground")}>
+                        {formType === 'contact' ? "Talk to us." : "Join our team."}
                       </h2>
-                      <p className={cn("font-semibold italic text-lg leading-relaxed pt-4", isDark ? "text-white/60" : "text-muted-foreground")}>
+                      <p className={cn("font-medium text-lg leading-relaxed pt-4", isDark ? "text-white/60" : "text-muted-foreground")}>
                         {formType === 'contact'
                           ? "Tell us about your project and we'll get back to you ASAP."
                           : "We're hiring."}
                       </p>
                     </div>
 
+                    <div className={cn("hidden space-y-3 border-t pt-6 lg:block", isDark ? "border-white/10" : "border-border/60")}>
+                      <a
+                        href={siteConfig.contact.emailHref}
+                        className={cn("block text-sm font-medium transition-colors", isDark ? "text-white/80 hover:text-primary" : "text-foreground hover:text-primary-ink")}
+                      >
+                        {siteConfig.contact.email}
+                      </a>
+                      <a
+                        href={siteConfig.contact.phoneHref}
+                        className={cn("block text-sm font-medium transition-colors", isDark ? "text-white/80 hover:text-primary" : "text-foreground hover:text-primary-ink")}
+                      >
+                        {siteConfig.contact.phone}
+                      </a>
+                      <p className={cn("max-w-[26ch] text-xs leading-relaxed", isDark ? "text-white/50" : "text-muted-foreground")}>
+                        Based in Kerala, India — working with teams worldwide. We reply within one
+                        working day.
+                      </p>
+                    </div>
                   </div>
 
                   <div className={cn("lg:col-span-7 lg:pl-16 lg:border-l", isDark ? "lg:border-white/10" : "lg:border-border/50")}>
                     <form className="space-y-6" onSubmit={handleSubmit}>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label className={cn("text-[9px] font-black uppercase tracking-[0.3em] ml-2", isDark ? "text-white/40" : "text-muted-foreground")}>Name</label>
+                          <label className={cn("ml-1 block text-[10px] font-semibold uppercase tracking-[0.18em]", isDark ? "text-white/50" : "text-muted-foreground")}>Name</label>
                           <input
                             required
                             name="name"
                             value={formData.name}
                             onChange={handleInputChange}
                             type="text"
-                            placeholder="Full Name"
-                            className={cn("w-full h-16 border-none rounded-2xl px-6 font-bold focus:ring-2 transition-all", isDark ? "bg-white/5 text-white focus:ring-primary/50 placeholder:text-white/20" : "bg-secondary/40 text-foreground focus:ring-primary/20")}
+                            placeholder="Full name"
+                            className={cn("h-14 w-full rounded-xl border px-5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2", isDark ? "border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:ring-primary/60" : "border-border bg-white text-foreground placeholder:text-muted-foreground focus-visible:border-primary-ink focus-visible:ring-primary-ink/25")}
                           />
                         </div>
                         <div className="space-y-2">
-                          <label className={cn("text-[9px] font-black uppercase tracking-[0.3em] ml-2", isDark ? "text-white/40" : "text-muted-foreground")}>Email</label>
+                          <label className={cn("ml-1 block text-[10px] font-semibold uppercase tracking-[0.18em]", isDark ? "text-white/50" : "text-muted-foreground")}>Email</label>
                           <input
                             required
                             name="email"
@@ -387,12 +399,12 @@ const Header = () => {
                             onChange={handleInputChange}
                             type="email"
                             placeholder="work@domain.com"
-                            className={cn("w-full h-16 border-none rounded-2xl px-6 font-bold focus:ring-2 transition-all", isDark ? "bg-white/5 text-white focus:ring-primary/50 placeholder:text-white/20" : "bg-secondary/40 text-foreground focus:ring-primary/20")}
+                            className={cn("h-14 w-full rounded-xl border px-5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2", isDark ? "border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:ring-primary/60" : "border-border bg-white text-foreground placeholder:text-muted-foreground focus-visible:border-primary-ink focus-visible:ring-primary-ink/25")}
                           />
                         </div>
                       </div>
                       <div className="space-y-2">
-                          <label className={cn("text-[9px] font-black uppercase tracking-[0.3em] ml-2", isDark ? "text-white/40" : "text-muted-foreground")}>Phone</label>
+                          <label className={cn("ml-1 block text-[10px] font-semibold uppercase tracking-[0.18em]", isDark ? "text-white/50" : "text-muted-foreground")}>Phone</label>
                         <input
                           required
                           name="phone"
@@ -400,11 +412,11 @@ const Header = () => {
                           onChange={handleInputChange}
                           type="tel"
                           placeholder="+1 (000) 000-0000"
-                          className={cn("w-full h-16 border-none rounded-2xl px-6 font-bold focus:ring-2 transition-all", isDark ? "bg-white/5 text-white focus:ring-primary/50 placeholder:text-white/20" : "bg-secondary/40 text-foreground focus:ring-primary/20")}
+                          className={cn("h-14 w-full rounded-xl border px-5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2", isDark ? "border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:ring-primary/60" : "border-border bg-white text-foreground placeholder:text-muted-foreground focus-visible:border-primary-ink focus-visible:ring-primary-ink/25")}
                         />
                       </div>
                       <div className="space-y-2">
-                          <label className={cn("text-[9px] font-black uppercase tracking-[0.3em] ml-2", isDark ? "text-white/40" : "text-muted-foreground")}>Message</label>
+                          <label className={cn("ml-1 block text-[10px] font-semibold uppercase tracking-[0.18em]", isDark ? "text-white/50" : "text-muted-foreground")}>Message</label>
                           <textarea
                             required
                             name="message"
@@ -412,31 +424,31 @@ const Header = () => {
                             onChange={handleInputChange}
                             rows={4}
                             placeholder={formType === 'contact' ? "What do you need help with?" : "Tell us about your experience..."}
-                          className={cn("w-full border-none rounded-2xl px-6 py-5 font-bold focus:ring-2 transition-all resize-none", isDark ? "bg-white/5 text-white focus:ring-primary/50 placeholder:text-white/20" : "bg-secondary/40 text-foreground focus:ring-primary/20")}
+                          className={cn("w-full resize-none rounded-xl border px-5 py-4 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2", isDark ? "border-white/10 bg-white/5 text-white placeholder:text-white/30 focus-visible:ring-primary/60" : "border-border bg-white text-foreground placeholder:text-muted-foreground focus-visible:border-primary-ink focus-visible:ring-primary-ink/25")}
                         />
                       </div>
                       <Button
                         type="submit"
                         disabled={isLoading}
-                        className={cn("w-full h-16 text-lg font-black bg-primary rounded-2xl transition-all hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50", isDark ? "text-black shadow-[0_0_40px_-10px_rgba(16,185,129,0.5)] hover:shadow-2xl" : "text-white shadow-xl hover:shadow-2xl")}
+                        className={cn("h-14 w-full rounded-xl text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-50", isDark ? "bg-primary text-black hover:bg-primary/90" : "bg-primary-ink text-white hover:bg-[#0a5f47]")}
                       >
                         {isLoading ? (
-                          <Loader2 className="w-6 h-6 animate-spin" />
+                          <Loader2 className="h-5 w-5 animate-spin" />
                         ) : (
-                          formType === 'contact' ? "Send" : "Apply Now"
+                          formType === 'contact' ? "Send enquiry" : "Apply now"
                         )}
                       </Button>
                     </form>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center py-20 text-center space-y-8">
-                  <div className={cn("h-24 w-24 rounded-full flex items-center justify-center shadow-inner", isDark ? "bg-primary/10" : "bg-secondary")}>
-                    <CheckCircle className="w-12 h-12 text-primary" />
+                <div className="flex flex-col items-center justify-center space-y-6 py-20 text-center">
+                  <div className={cn("grid h-20 w-20 place-items-center rounded-full", isDark ? "bg-primary/10" : "bg-secondary")}>
+                    <CheckCircle className={cn("h-10 w-10", isDark ? "text-primary" : "text-primary-ink")} />
                   </div>
-                  <div className="space-y-3">
-                    <h2 className={cn("text-4xl font-black tracking-tighter leading-none", isDark ? "text-white" : "text-foreground")}>Sent!</h2>
-                    <p className={cn("text-lg font-medium italic", isDark ? "text-white/60" : "text-muted-foreground")}>We'll get back to you soon.</p>
+                  <div className="space-y-2">
+                    <h2 className={cn("text-4xl font-bold leading-none tracking-[-0.03em]", isDark ? "text-white" : "text-foreground")}>Message sent</h2>
+                    <p className={cn("text-base font-medium", isDark ? "text-white/60" : "text-muted-foreground")}>We&apos;ll get back to you shortly.</p>
                   </div>
                 </div>
               )}
@@ -487,7 +499,7 @@ const Header = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={cn("text-2xl font-black tracking-tighter hover:text-primary transition-all duration-300 relative group", isDark ? "text-white" : "text-foreground")}
+                className={cn("text-2xl font-bold tracking-[-0.03em] transition-colors duration-300 relative group", isDark ? "text-white hover:text-primary" : "text-foreground hover:text-primary-ink")}
                 onClick={(e) => {
                   if (link.name === 'Careers') {
                     e.preventDefault();
@@ -510,14 +522,14 @@ const Header = () => {
                 }}
               >
                 {link.name}
-                <span className="absolute -bottom-2 left-1/2 w-0 h-1 bg-primary transition-all duration-500 group-hover:w-16 group-hover:-translate-x-1/2"></span>
+                <span className={cn("absolute -bottom-2 left-1/2 h-px w-0 transition-all duration-500 group-hover:w-16 group-hover:-translate-x-1/2", isDark ? "bg-primary" : "bg-primary-ink")}></span>
               </a>
             ))}
           </nav>
           <div className="mt-auto pb-8 space-y-4">
             {!isDark && (
-              <Button size="xl" className={cn("w-full h-16 text-[11px] font-black bg-primary rounded-2xl uppercase tracking-[0.2em] shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all", isDark ? "text-black" : "text-white")} onClick={() => { trackStartProject(); toggleForm('contact'); setMenuOpen(false); }}>
-                Start Project
+              <Button size="xl" className={cn("h-14 w-full rounded-xl text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors", isDark ? "bg-primary text-black" : "bg-primary-ink text-white hover:bg-[#0a5f47]")} onClick={() => { trackStartProject(); toggleForm('contact'); setMenuOpen(false); }}>
+                Start a project
               </Button>
             )}
           </div>

@@ -5,30 +5,32 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* Ink and neutrals carry a faint green cast so they belong to the brand
+       instead of reading as default Tailwind slate. */
+    --foreground: 166 26% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 166 26% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 166 26% 9%;
     --primary: 161 72% 45%;
-    /* Brand Green (Emerald 500 equivalent) */
-    --primary-ink: 161 84% 24%;
-    /* Darker brand green that meets AA contrast for text on white */
-    --primary-foreground: 230 80% 98%;
-    --secondary: 161 62% 88%;
-    /* Green tint (darker) */
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 161 72% 95%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 161 72% 43%;
+    /* Brand Green — decorative and dark-surface accent only (2.2:1 on white). */
+    --primary-ink: 162 70% 26%;
+    /* Accessible brand green for text, buttons and focus on light surfaces (5.9:1). */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 26% 94%;
+    --secondary-foreground: 166 26% 9%;
+    --muted: 160 20% 96%;
+    --muted-foreground: 166 9% 38%;
+    --accent: 160 30% 95%;
+    --accent-foreground: 166 26% 9%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 165 14% 88%;
+    --input: 165 14% 88%;
+    --ring: 162 70% 26%;
     --radius: 1rem;
-    --brand-dark: 161 72% 10%;
+    --brand-dark: 166 40% 8%;
+    --surface: 160 22% 97%;
   }
 
 }
@@ -57,6 +59,19 @@
 }
 
 @layer components {
+  /* One container and one vertical rhythm for every marketing section. */
+  .page-shell {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+
+  .section-pad {
+    @apply relative py-20 sm:py-24 lg:py-28;
+  }
+
+  .section-pad-tight {
+    @apply relative py-14 sm:py-16 lg:py-20;
+  }
+
   .glass-card {
     @apply backdrop-blur-xl border shadow-2xl bg-card/40 border-border/50 shadow-black/5 dark:bg-card/20 dark:border-white/5 dark:shadow-black/40;
   }

@@ -69,6 +69,7 @@ const jsonLd = {
             url: siteConfig.url,
             logo: siteConfig.icon,
             image: siteConfig.ogImage,
+            foundingDate: '2025',
             email: 'admin@delvare.in',
             founder: {
                 '@type': 'Person',

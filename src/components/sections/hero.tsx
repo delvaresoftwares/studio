@@ -1,221 +1,174 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRef } from 'react';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, Terminal, Cloud, ShieldCheck, Cpu, Phone, MessageCircle } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useTrackClick } from '@/hooks/use-track-click';
+import { ArrowRight, ArrowUpRight, BookOpen, LayoutDashboard, MessageCircle, Phone, Receipt } from 'lucide-react';
+import MouseTrackingArrow from '@/components/mouse-tracking-arrow';
 import { siteConfig } from '@/lib/site-config';
+import { smoothScrollTo } from '@/lib/smooth-scroll';
+import { useTrackClick } from '@/hooks/use-track-click';
 
-const keywords = [
-  "24/7 IT Support", "System Maintenance", "Cloud Management", "Security Audits", "Data Backup", "Technical Consulting", "Network Monitoring", "IT Infrastructure", "Software Updates", "Troubleshooting", "System Optimization"
+const platforms = [
+  { name: 'ECBills.in', meta: 'Billing & inventory', icon: Receipt, status: 'Live' },
+  { name: 'Blendly.sbs', meta: 'Literature network', icon: BookOpen, status: 'Live' },
+  { name: 'Dvenue', meta: 'Client workspace', icon: LayoutDashboard, status: 'On request' },
 ];
 
 const HeroSection = () => {
-  const [keywordIndex, setKeywordIndex] = useState(0);
-  const [fade, setFade] = useState(true);
   const trackHeroEnquire = useTrackClick('hero-enquire');
   const trackHeroCall = useTrackClick('hero-call');
   const trackHeroWhatsapp = useTrackClick('hero-whatsapp');
-  const heroRef = useRef<HTMLElement>(null);
-  const arrowRef = useRef<HTMLDivElement>(null);
-  const arrowImgRef = useRef<HTMLImageElement>(null);
-  const geometryRef = useRef<{ hero: DOMRect | null; ax: number; ay: number }>({ hero: null, ax: 0, ay: 0 });
 
-  useEffect(() => {
-    const sequence = setTimeout(() => {
-      if (arrowImgRef.current) arrowImgRef.current.style.transform = 'rotate(0deg)';
-    }, 1500);
-
-    const interval = setInterval(() => {
-      setFade(false);
-      setTimeout(() => {
-        setKeywordIndex((prev) => (prev + 1) % keywords.length);
-        setFade(true);
-      }, 300);
-    }, 2500);
-
-    // Geometry is cached and refreshed on scroll/resize so the mousemove
-    // path performs zero layout reads and zero React re-renders.
-    const measure = () => {
-      const heroRect = heroRef.current?.getBoundingClientRect() ?? null;
-      const arrowRect = arrowRef.current?.getBoundingClientRect();
-      geometryRef.current = {
-        hero: heroRect,
-        ax: arrowRect ? arrowRect.left + arrowRect.width / 2 : 0,
-        ay: arrowRect ? arrowRect.top + arrowRect.height / 2 : 0,
-      };
-    };
-
-    let raf = 0;
-    let mouseX = -1;
-    let mouseY = -1;
-    // Lenis repaints on every animation frame, so the raw scroll event fires far
-    // more often than the display can paint. Coalesce measurements into a single
-    // frame to keep forced layout reads at most one per frame instead of one per
-    // scroll event.
-    let measureRaf = 0;
-    const scheduleMeasure = () => {
-      if (measureRaf) return;
-      measureRaf = requestAnimationFrame(() => {
-        measureRaf = 0;
-        measure();
-      });
-    };
-
-    const applyRotation = () => {
-      raf = 0;
-      const geo = geometryRef.current;
-      const heroRect = geo.hero;
-      if (!heroRect || !arrowImgRef.current) return;
-      if (
-        mouseX < heroRect.left || mouseX > heroRect.right ||
-        mouseY < heroRect.top || mouseY > heroRect.bottom
-      ) return;
-      const angle = Math.atan2(mouseY - geo.ay, mouseX - geo.ax) * (180 / Math.PI);
-      arrowImgRef.current.style.transform = `rotate(${angle - 90}deg)`;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!raf) raf = requestAnimationFrame(applyRotation);
-    };
-
-    measure();
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('scroll', scheduleMeasure, { passive: true });
-    window.addEventListener('resize', scheduleMeasure, { passive: true });
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(sequence);
-      if (raf) cancelAnimationFrame(raf);
-      if (measureRaf) cancelAnimationFrame(measureRaf);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('scroll', scheduleMeasure);
-      window.removeEventListener('resize', scheduleMeasure);
-    };
-  }, []);
+  const startProject = () => {
+    trackHeroEnquire();
+    window.dispatchEvent(new CustomEvent('open-contact-form', { detail: { type: 'contact' } }));
+  };
 
   return (
-    <section ref={heroRef} id="hero" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-white">
-      <div className="absolute inset-0 z-0 " />
-      <div className="container relative z-10 px-4 py-20">
-        <div className="grid lg:grid-cols-2 gap-6 items-center">
-          <div className="space-y-2 text-center lg:text-left order-2 lg:order-1 pt-4 lg:pt-0">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                Delvare · Software Development Company              </span>
-            </div>
-            <h1 className="font-headline font-bold text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] text-foreground">
-              E-Solutions &
-              <br />
-              <span className="text-primary">Automations.</span>
-            </h1>
-            <p className="max-w-xl mx-auto lg:mx-0 text-lg md:text-xl text-muted-foreground font-medium leading-relaxed">
-              Your IT partner for seamless digital transformation, security and maintainance. We at Delvare, are committed to provide Innovative & Enhancing technology. Established in 2015, Delvare has been collaborating with businesses and startups to drive their digital agendas into reality.
+    <section id="hero" className="relative overflow-hidden bg-white pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-40">
+      {/* One restrained background treatment instead of stacked glows and grids. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-primary-ink/[0.045] blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage: 'radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+            maskImage: 'linear-gradient(to bottom, black, transparent 72%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 72%)',
+          }}
+        />
+      </div>
+
+      <div className="page-shell relative">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+          {/* ————— Message ————— */}
+          <div>
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden>
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary-ink/50" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-primary-ink" />
+              </span>
+              Software development studio · Founded 2025
             </p>
-            <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start pt-6">
-              <Button
-                size="xl"
-                className="h-16 px-12 text-lg font-bold bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl transition-all duration-300 group"
-                onClick={() => { trackHeroEnquire(); window.dispatchEvent(new CustomEvent('open-contact-form', { detail: { type: 'contact' } })); }}
+
+            <h1 className="mt-7 max-w-2xl text-balance font-headline text-[2.7rem] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.1rem]">
+              We build the software that <span className="text-primary-ink">runs your business.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base font-medium leading-relaxed text-muted-foreground sm:text-lg">
+              Custom software, SaaS platforms and AI automation — designed, engineered and operated
+              end to end by one accountable team in Kerala, working worldwide.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={startProject}
+                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-ink px-7 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#0a5f47] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
               >
-                Enquire
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
+                Start a project
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => smoothScrollTo('#services')}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-white px-7 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-primary-ink/40 hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2"
+              >
+                Explore services
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+              </button>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
               <a
                 href={siteConfig.contact.phoneHref}
                 onClick={trackHeroCall}
                 aria-label={`Call Delvare at ${siteConfig.contact.phone}`}
-                className="group inline-flex items-center justify-center gap-2 h-16 px-5 sm:px-7 rounded-xl bg-primary/5 border border-primary/15 text-primary shadow-sm hover:bg-primary hover:text-primary-foreground hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-foreground"
               >
-                <Phone className="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" />
-                <span className="hidden sm:inline text-[11px] font-black uppercase tracking-[0.2em]">Call Us</span>
-                <span className="sr-only sm:hidden">Call Us</span>
+                <Phone className="h-3.5 w-3.5" aria-hidden />
+                {siteConfig.contact.phone}
               </a>
+              <span className="hidden h-3 w-px bg-border sm:block" aria-hidden />
               <a
                 href={siteConfig.contact.whatsappHref}
                 onClick={trackHeroWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Enquire on WhatsApp"
-                className="group inline-flex items-center justify-center gap-2 h-16 px-5 sm:px-7 rounded-xl bg-[#25D366] text-white shadow-lg hover:bg-[#1eb955] hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center gap-2 font-medium transition-colors hover:text-foreground"
               >
-                <MessageCircle className="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" />
-                <span className="hidden sm:inline text-[11px] font-black uppercase tracking-[0.2em]">WhatsApp</span>
-                <span className="sr-only sm:hidden">WhatsApp</span>
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden />
+                WhatsApp us
               </a>
             </div>
-            <div className="pt-10 flex items-center justify-center lg:justify-start gap-8">
-              <div className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                SaaS • AI • AUTOMATION • PEN-TESTING • CLOUD • SECURITY • SUPPORT • MIGRATION • DEVOPS • MONITORING • BACKUP • CONSULTING • MAINTENANCE • TESTING • OPTIMIZATION • INTEGRATION • DEVELOPMENT • MANAGEMENT • ANALYTICS • TRAINING
-              </div>
-            </div>
           </div>
-          <div className="relative flex items-center justify-center min-h-[300px] lg:min-h-[600px] w-full order-1 lg:order-2">
-            <div className="relative w-full h-full flex items-center justify-center transition-transform duration-700 ease-out">
-              <div ref={arrowRef} className="absolute z-20 w-48 h-48 lg:w-64 lg:h-64 bg-white rounded-[2rem] lg:rounded-[3rem] flex flex-col items-center justify-center transition-transform duration-200 ease-out shadow-sm lg:shadow-none">
-                {/* Mobile static arrow (landing highlight). This is the LCP candidate, so it is
-                    preloaded and sized to its rendered box — the source is 610x520
-                    but it paints at 160x160. */}
-                <Image
-                    src="/assets/arrow.png"
-                    alt="Our Expertise"
-                    fill
-                    priority
-                    sizes="160px"
-                    className="w-40 h-40 object-contain lg:hidden"
-                    style={{ transform: 'rotate(0deg)' }}
-                />
-                {/* Desktop rotating arrow. Deliberately a raw <img>: a ref drives
-                    its transform every animation frame, which conflicts with the
-                    inline styles next/image manages. */}
-                <img ref={arrowImgRef} src="/assets/arrow.png" alt="Our Expertise" width={610} height={520} decoding="async" className="hidden lg:block w-32 h-32 object-contain will-change-transform" style={{ transform: 'rotate(90deg)' }} />
+
+          {/* ————— Proof panel ————— */}
+          <div className="relative">
+            {/* Signature mouse-tracking arrow, docked in the column gutter on desktop. */}
+            <MouseTrackingArrow className="left-[-4.75rem] top-1/2 hidden h-20 w-20 -translate-y-1/2 lg:grid" />
+
+            <div
+              aria-hidden
+              className="absolute -inset-3 rounded-[1.35rem] bg-gradient-to-br from-primary-ink/[0.06] via-transparent to-transparent"
+            />
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-white shadow-[0_28px_80px_-48px_rgba(9,48,36,0.55)]">
+              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary-ink" aria-hidden />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    delvare / platforms
+                  </span>
+                </div>
+                <span className="rounded-full bg-secondary px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary-ink">
+                  Live
+                </span>
               </div>
-              <div className="hidden lg:flex absolute top-20 left-10 w-48 h-56 bg-white rounded-3xl p-6 flex-col justify-between transition-all cursor-default group/card shadow-lg">
-                <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-primary group-hover/card:bg-primary group-hover/card:text-primary-foreground transition-colors duration-300">
-                  <Terminal className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-headline font-bold text-foreground text-xl">Custom Software</h3>
-                  <p className="text-sm text-muted-foreground">Built just for you</p>
-                </div>
-              </div>
-              <div className="hidden lg:flex absolute top-10 right-10 w-44 h-44 bg-white rounded-3xl p-6 flex-col justify-between transition-all cursor-default group/card shadow-lg">
-                <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-primary group-hover/card:bg-primary group-hover/card:text-primary-foreground transition-colors duration-300">
-                  <Cloud className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-headline font-bold text-foreground text-xl">Cloud</h3>
-                  <p className="text-sm text-muted-foreground">Grows with your business</p>
-                </div>
-              </div>
-              <div className="hidden lg:flex absolute bottom-32 right-0 w-48 h-60 bg-white rounded-3xl p-6 flex-col justify-between transition-all cursor-default group/card shadow-lg">
-                <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-primary group-hover/card:bg-primary group-hover/card:text-primary-foreground transition-colors duration-300">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="font-headline font-bold text-foreground text-xl">Cybersecurity</h3>
-                  <p className="text-sm text-muted-foreground">Keeps your data safe</p>
-                </div>
-              </div>
-              <div className="hidden lg:flex absolute bottom-20 left-0 w-52 h-44 bg-white rounded-3xl p-6 flex-col justify-between transition-all cursor-default group/card shadow-lg">
-                <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-primary group-hover/card:bg-primary group-hover/card:text-primary-foreground transition-colors duration-300">
-                  <Cpu className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className={cn("font-headline font-bold text-foreground text-xl transition-opacity duration-300", fade ? "opacity-100" : "opacity-0")}>
-                    {keywords[keywordIndex]}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">Smart AI tools</p>
-                </div>
-              </div>
+
+              <ul className="divide-y divide-border">
+                {platforms.map(({ name, meta, icon: Icon, status }) => (
+                  <li key={name} className="flex items-center gap-3.5 px-5 py-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-secondary/60 text-primary-ink">
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-foreground">{name}</span>
+                      <span className="block text-xs text-muted-foreground">{meta}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary-ink">
+                      <span className="h-1 w-1 rounded-full bg-primary-ink" aria-hidden />
+                      {status}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <dl className="grid grid-cols-3 divide-x divide-border border-t border-border bg-surface">
+                {[
+                  { value: '2025', label: 'Founded' },
+                  { value: '13', label: 'Brands' },
+                  { value: '04', label: 'Products' },
+                ].map((stat) => (
+                  <div key={stat.label} className="px-3 py-4 text-center">
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd>
+                      <span className="block font-headline text-xl font-bold tracking-[-0.02em] text-foreground">
+                        {stat.value}
+                      </span>
+                      <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                        {stat.label}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+
+            <p className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-white px-5 py-3.5 text-xs text-muted-foreground">
+              <span>One team. Discovery through production.</span>
+              <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.16em] text-primary-ink">
+                End to end
+              </span>
+            </p>
           </div>
         </div>
       </div>

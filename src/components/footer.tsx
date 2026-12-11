@@ -4,17 +4,20 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { Mail, MapPin, CalendarCheck, ArrowUpRight, Package, ArrowRight } from 'lucide-react';
-import Logo from '@/components/logo';
+import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, MapPin, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { LegalModals, type PolicyType } from '@/components/legal-modals';
 import { siteConfig } from '@/lib/site-config';
 import { footerServices } from '@/lib/footer-services';
 import { useTrackClick } from '@/hooks/use-track-click';
 
+const columnHeading = 'text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55';
+const linkTone = 'text-[13px] font-medium text-white/65 transition-colors hover:text-white';
+const iconBox =
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/50 transition-colors duration-300 group-hover:border-primary/40 group-hover:text-primary';
+
 const Footer = () => {
   const pathname = usePathname();
-  const isDark = pathname === '/founder';
   const currentYear = new Date().getFullYear();
   const [activePolicy, setActivePolicy] = useState<PolicyType | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -25,116 +28,153 @@ const Footer = () => {
     setIsModalOpen(true);
   };
 
-  const services = footerServices;
-
-  // Shared tone helpers
-  const heading = cn('text-[10px] font-black uppercase tracking-[0.35em] mb-5', isDark ? 'text-white' : 'text-foreground');
-  const bodyMuted = isDark ? 'text-white/50 hover:text-white' : 'text-muted-foreground hover:text-foreground';
-  const iconBox = cn(
-    'h-9 w-9 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300',
-    isDark ? 'border-white/10 bg-white/5 text-white/70 group-hover:text-primary group-hover:border-primary/40' : 'border-border bg-secondary text-muted-foreground group-hover:text-primary group-hover:border-primary/30'
-  );
-
   return (
-    <footer className={cn('relative overflow-hidden border-t border-b-4 border-primary', isDark ? 'bg-black text-white' : 'bg-white')}>
-      {/* Ambient glow */}
-      <div className={cn('absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[320px] blur-[120px] rounded-full pointer-events-none', isDark ? 'bg-primary/[0.06]' : 'bg-primary/[0.04]')} />
+    <footer className="relative overflow-hidden bg-[#0b1411] text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[52rem] -translate-x-1/2 rounded-full bg-primary/[0.06] blur-3xl"
+      />
 
-      <div className="container mx-auto px-4 relative z-10 pt-16 md:pt-20 pb-10">
-        {/* Top band */}
-        <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] gap-x-8 gap-y-12 pb-14">
+      <div className="page-shell relative pb-8 pt-16 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           {/* Brand */}
-          <div className="col-span-2 lg:col-span-1 space-y-6">
-            <div className={cn('inline-block p-3 rounded-2xl border shadow-sm', isDark ? 'bg-white border-white/10' : 'bg-white border-border')}>
-              <img src="/assets/logo.png" alt="Delvare" width={530} height={424} decoding="async" className="h-9 w-auto object-contain" onError={(e) => { e.currentTarget.src = 'https://res.cloudinary.com/dt4mweku7/image/upload/v1751266408/buissware_h6bmig.png'; }} />
+          <div className="col-span-2 space-y-6 lg:col-span-1">
+            <div className="inline-flex items-center rounded-xl border border-white/10 bg-white p-2.5">
+              <img
+                src="/assets/logo.png"
+                alt="Delvare"
+                width={530}
+                height={424}
+                decoding="async"
+                className="h-8 w-auto object-contain"
+                onError={(event) => {
+                  event.currentTarget.src =
+                    'https://res.cloudinary.com/dt4mweku7/image/upload/v1751266408/buissware_h6bmig.png';
+                }}
+              />
             </div>
-            <p className={cn('text-sm leading-relaxed max-w-xs font-medium italic', isDark ? 'text-white/60' : 'text-muted-foreground')}>
-              Scalable &amp; secure solutions for your business — built with innovative approaches and emerging technologies.
+            <p className="max-w-xs text-sm font-medium leading-relaxed text-white/55">
+              Custom software, SaaS platforms and AI automation — designed, built and run end to end.
             </p>
-            <div className={cn('inline-flex items-center gap-2 rounded-full border px-4 py-1.5', isDark ? 'border-primary/40 bg-primary/10' : 'border-primary/20 bg-primary/5')}>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-primary">Accepting New Projects</span>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-primary">
+                Accepting new projects
+              </span>
             </div>
           </div>
 
           {/* Services */}
-          <nav aria-label="Services" className="space-y-1">
-            <h3 className={heading}>Services</h3>
-            <ul className="space-y-2.5">
-              {services.map(service => (
+          <nav aria-label="Services">
+            <h3 className={columnHeading}>Services</h3>
+            <ul className="mt-5 space-y-2.5">
+              {footerServices.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/main/${service.slug}`} className={cn('group inline-flex items-center gap-1.5 text-[13px] font-bold transition-colors', bodyMuted)}>
+                  <Link
+                    href={`/main/${service.slug}`}
+                    className={cn('group inline-flex items-center gap-1.5', linkTone)}
+                  >
                     {service.title}
-                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
+                    <ArrowRight className="h-3 w-3 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/#services" className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-widest text-primary mt-2 hover:gap-2 transition-all">
-                  All services <ArrowUpRight className="w-3 h-3" />
+                <Link
+                  href="/#services"
+                  className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-all hover:gap-2"
+                >
+                  All services <ArrowUpRight className="h-3 w-3" aria-hidden />
                 </Link>
               </li>
             </ul>
           </nav>
 
           {/* Products */}
-          <nav aria-label="Products" className="space-y-1">
-            <h3 className={heading}>Products</h3>
-            <ul className="space-y-3">
+          <nav aria-label="Products">
+            <h3 className={columnHeading}>Products</h3>
+            <ul className="mt-5 space-y-3">
               <li>
                 <a href="https://ecbills.in" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
-                  <div className={iconBox}><Package className="w-4 h-4" /></div>
+                  <span className={iconBox}>
+                    <Package className="h-4 w-4" aria-hidden />
+                  </span>
                   <span>
-                    <span className={cn('block text-[13px] font-black tracking-tight', isDark ? 'text-white' : 'text-foreground')}>ECBills.in</span>
-                    <span className={cn('block text-[10px] uppercase font-bold tracking-widest', isDark ? 'text-white/40' : 'text-muted-foreground')}>Billing &amp; Inventory</span>
+                    <span className="block text-[13px] font-semibold text-white">ECBills.in</span>
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.12em] text-white/55">
+                      Billing &amp; inventory
+                    </span>
                   </span>
                 </a>
               </li>
               <li>
                 <a href="https://blendly.sbs" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
-                  <div className={iconBox}><Package className="w-4 h-4" /></div>
+                  <span className={iconBox}>
+                    <Package className="h-4 w-4" aria-hidden />
+                  </span>
                   <span>
-                    <span className={cn('block text-[13px] font-black tracking-tight', isDark ? 'text-white' : 'text-foreground')}>Blendly.sbs</span>
-                    <span className={cn('block text-[10px] uppercase font-bold tracking-widest', isDark ? 'text-white/40' : 'text-muted-foreground')}>Literature Network</span>
+                    <span className="block text-[13px] font-semibold text-white">Blendly.sbs</span>
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.12em] text-white/55">
+                      Literature network
+                    </span>
                   </span>
                 </a>
               </li>
             </ul>
-            <Link href="/#products" className={cn('inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-widest text-primary pt-2 hover:gap-2 transition-all')}>
-              Explore products <ArrowUpRight className="w-3 h-3" />
+            <Link
+              href="/#products"
+              className="mt-4 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-all hover:gap-2"
+            >
+              Explore products <ArrowUpRight className="h-3 w-3" aria-hidden />
             </Link>
           </nav>
 
           {/* Contact */}
           <div className="col-span-2 lg:col-span-1">
-            <h3 className={heading}>Get in Touch</h3>
-            <ul className="space-y-4">
+            <h3 className={columnHeading}>Get in touch</h3>
+            <ul className="mt-5 space-y-4">
               <li>
                 <a href={siteConfig.contact.emailHref} className="group flex items-start gap-3">
-                  <div className={iconBox}><Mail className="w-4 h-4" /></div>
-                  <div>
-                    <span className={cn('block text-[9px] uppercase font-bold tracking-widest', isDark ? 'text-white/40' : 'text-muted-foreground/70')}>Email</span>
-                    <span className={cn('block text-[13px] font-bold break-all', isDark ? 'text-white/80' : 'text-foreground')}>{siteConfig.contact.email}</span>
-                  </div>
+                  <span className={iconBox}>
+                    <Mail className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-[9px] font-medium uppercase tracking-[0.14em] text-white/55">
+                      Email
+                    </span>
+                    <span className="block break-all text-[13px] font-medium text-white/80">
+                      {siteConfig.contact.email}
+                    </span>
+                  </span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <div className={iconBox}><MapPin className="w-4 h-4" /></div>
-                <div>
-                  <span className={cn('block text-[9px] uppercase font-bold tracking-widest', isDark ? 'text-white/40' : 'text-muted-foreground/70')}>Headquarters</span>
-                  <span className={cn('block text-[12px] font-medium leading-relaxed max-w-[26ch]', isDark ? 'text-white/60' : 'text-muted-foreground')}>{siteConfig.contact.address}</span>
-                </div>
+                <span className={iconBox}>
+                  <MapPin className="h-4 w-4" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-[9px] font-medium uppercase tracking-[0.14em] text-white/55">
+                    Headquarters
+                  </span>
+                  <span className="block max-w-[28ch] text-[12px] font-medium leading-relaxed text-white/55">
+                    {siteConfig.contact.address}
+                  </span>
+                </span>
               </li>
               <li>
                 <button
-                  onClick={() => { trackFooterSchedule(); window.dispatchEvent(new CustomEvent('open-contact-form', { detail: { type: 'contact' } })); }}
-                  className="group inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all"
+                  type="button"
+                  onClick={() => {
+                    trackFooterSchedule();
+                    window.dispatchEvent(new CustomEvent('open-contact-form', { detail: { type: 'contact' } }));
+                  }}
+                  className="group inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#04120d] transition-colors hover:bg-white"
                 >
-                  <CalendarCheck className="w-4 h-4" />
-                  Schedule a Meeting
+                  <CalendarCheck className="h-4 w-4" aria-hidden />
+                  Schedule a meeting
                 </button>
               </li>
             </ul>
@@ -142,40 +182,41 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className={cn('pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-5', isDark ? 'border-white/10' : 'border-border')}>
-          <div className="flex items-center gap-3">
-            <Logo simple light={isDark} variant="header" className="w-14 grayscale opacity-70 scale-90" />
-            <p className={cn('text-[10px] font-black uppercase tracking-widest', isDark ? 'text-white/50' : 'text-muted-foreground')}>
-              &copy; {currentYear} Delvare.in — Software Development Company. All rights reserved.
-            </p>
-          </div>
-          <div className={cn('flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-[10px] font-black uppercase tracking-[0.25em]', isDark ? 'text-white/50' : 'text-muted-foreground')}>
+        <div className="flex flex-col justify-between gap-5 border-t border-white/10 pt-7 md:flex-row md:items-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+            &copy; {currentYear} Delvare.in — Software development company. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/60">
             {pathname !== '/' && (
-              <Link href="/" className="group flex items-center gap-2 hover:text-primary transition-colors">
+              <Link href="/" className="group flex items-center gap-2 transition-colors hover:text-primary">
                 <Image
                   src="/assets/arrow-transparent.png"
-                  alt="Delvare"
+                  alt=""
                   width={610}
                   height={520}
                   sizes="20px"
-                  className={cn("h-5 w-auto object-contain brightness-0", isDark ? "invert opacity-80 group-hover:opacity-100" : "opacity-70 group-hover:opacity-100")}
+                  className="h-4 w-auto object-contain opacity-60 group-hover:opacity-100"
                 />
                 Visit Delvare
               </Link>
             )}
-            <Link href="/blogs" className="hover:text-primary transition-colors">Journal</Link>
-            <button onClick={() => openPolicy('privacy')} className="hover:text-primary transition-colors">Privacy</button>
-            <button onClick={() => openPolicy('terms')} className="hover:text-primary transition-colors">Terms</button>
-            <button onClick={() => openPolicy('security')} className="hover:text-primary transition-colors">Security</button>
+            <Link href="/blogs" className="transition-colors hover:text-primary">
+              Journal
+            </Link>
+            <button onClick={() => openPolicy('privacy')} className="transition-colors hover:text-primary">
+              Privacy
+            </button>
+            <button onClick={() => openPolicy('terms')} className="transition-colors hover:text-primary">
+              Terms
+            </button>
+            <button onClick={() => openPolicy('security')} className="transition-colors hover:text-primary">
+              Security
+            </button>
           </div>
         </div>
       </div>
 
-      <LegalModals
-        isOpen={isModalOpen}
-        onOpenChange={setIsModalOpen}
-        type={activePolicy}
-      />
+      <LegalModals isOpen={isModalOpen} onOpenChange={setIsModalOpen} type={activePolicy} />
     </footer>
   );
 };

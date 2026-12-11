@@ -59,6 +59,7 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        surface: 'hsl(var(--surface))',
         'brand-dark': 'hsl(var(--brand-dark))',
         chart: {
           '1': 'hsl(var(--chart-1))',

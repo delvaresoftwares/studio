@@ -3,111 +3,121 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Github, Linkedin } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/components/ui/motion';
 
 const FOUNDER_DATA = {
-    name: 'Alfas B',
-    role: 'Founder & CEO',
-    company: 'DELVARE',
-    bio: 'Shipping solutions for international clients. As Founder & CEO, I manage end-to-end operations — from development procedures to business executive operations.',
-    avatar: '/assets/avatar.webp',
+  name: 'Alfas B',
+  role: 'Founder & CEO',
+  company: 'Delvare',
+  bio: 'I run Delvare end to end — from engineering decisions to the commercial ones. That means the person who scopes your project is the same person accountable for shipping and running it.',
+  avatar: '/assets/avatar.webp',
+  location: 'Kerala, India · Working worldwide',
 };
 
-const quickSkills = ['Software Engineering', 'System Architecture', 'Cyber Security', 'AI & Automation'];
+const quickSkills = ['Software engineering', 'System architecture', 'Cybersecurity', 'AI & automation'];
 
-const FounderHighlight = () => {
-    return (
-        <section id="founder" className="w-full relative py-20 lg:py-28 overflow-hidden bg-[#030303] text-white">
-            {/* Ambient glows */}
-            <div className="absolute top-0 -left-32 w-[500px] h-[500px] bg-primary/20 blur-[180px] rounded-full mix-blend-screen opacity-50 pointer-events-none animate-[pulse_10s_ease-in-out_infinite]" />
-            <div className="absolute bottom-0 -right-32 w-[420px] h-[420px] bg-emerald-600/10 blur-[150px] rounded-full mix-blend-screen opacity-60 pointer-events-none" />
-            {/* Grid pattern */}
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+export default function FounderHighlight() {
+  return (
+    <section id="founder" className="section-pad relative overflow-hidden bg-[#0b1411] text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full bg-primary/[0.08] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+        }}
+      />
 
-            <div className="container mx-auto px-4 relative z-10">
-                <FadeIn delay={0.1} className="text-center mb-12 md:mb-16">
-                    <Badge variant="outline" className="mb-5 border-primary/30 py-1.5 px-5 text-[10px] font-black tracking-[0.3em] uppercase text-primary bg-primary/10">
-                        The Mind Behind Delvare
-                    </Badge>
-                    <h2 className="font-headline text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-4 leading-[1.05] text-white">
-                        The Founder & {' '}
-                        <span className="text-primary italic font-light">CEO.</span>
-                    </h2>
-                </FadeIn>
+      <div className="page-shell relative">
+        <header>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-7 bg-primary/60" aria-hidden />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+              06 — Founder
+            </p>
+          </div>
+          <h2 className="mt-5 max-w-2xl text-balance font-headline text-3xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
+            The person behind the work.
+          </h2>
+        </header>
 
-                <FadeIn delay={0.2}>
-                    <div className="group/max-w max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-14 p-8 sm:p-12 rounded-[2.5rem] bg-white/[0.03] border border-white/10 hover:bg-white/[0.05] hover:border-primary/30 transition-all duration-500">
-                        {/* Profile circle */}
-                        <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 shrink-0">
-                            <div className="relative w-full h-full rounded-full p-2 bg-gradient-to-br from-primary/40 via-primary/10 to-transparent shadow-[0_0_100px_-20px_rgba(16,185,129,0.3)] group-hover/max-w:shadow-[0_0_120px_-15px_rgba(16,185,129,0.5)] transition-shadow duration-500">
-                                {/* Strictly clipped circular photo */}
-                                <div className="absolute inset-2 rounded-full overflow-hidden bg-zinc-900 border border-white/10 [transform:translateZ(0)]">
-                                    <Image
-                                        src={FOUNDER_DATA.avatar}
-                                        alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role}, ${FOUNDER_DATA.company}`}
-                                        fill
-                                        sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, 224px"
-                                        className="object-cover object-center rounded-full transition-transform duration-700 group-hover/max-w:scale-105"
-                                    />
-                                </div>
-                                {/* Orbiting rings */}
-                                <div className="absolute inset-0 rounded-full border border-primary/20 animate-[spin_10s_linear_infinite] pointer-events-none" />
-                                <div className="absolute inset-[-0.75rem] rounded-full border border-dashed border-white/10 animate-[spin_20s_linear_infinite_reverse] pointer-events-none" />
-                            </div>
-                        </div>
-
-                        {/* Quick details */}
-                        <div className="flex-1 min-w-0 text-center md:text-left space-y-6">
-                            <div className="space-y-3">
-                                <h3 className="text-4xl sm:text-5xl font-black tracking-tighter leading-none text-white">
-                                    {FOUNDER_DATA.name}
-                                </h3>
-                                <p className="text-lg sm:text-xl font-bold text-white/80">
-                                    {FOUNDER_DATA.role} at{' '}
-                                    <span className="text-primary font-black">{FOUNDER_DATA.company}</span>
-                                </p>
-                            </div>
-
-                            <p className="text-sm sm:text-base text-white/50 leading-relaxed font-medium">
-                                {FOUNDER_DATA.bio}
-                            </p>
-
-                            <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                                {quickSkills.map((skill) => (
-                                    <span key={skill} className="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-primary/10 hover:border-primary/40 transition-all cursor-default text-[9px] font-black uppercase tracking-widest text-primary">
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="flex flex-wrap justify-center md:justify-start items-center gap-4 pt-2">
-                                <Link href="/founder">
-                                    <Button size="lg" className="h-14 px-8 rounded-2xl bg-primary text-black hover:bg-white hover:text-black font-black uppercase tracking-widest text-[11px] shadow-[0_0_40px_-10px_rgba(16,185,129,0.6)] transition-all duration-500">
-                                        Founder Profile
-                                        <ArrowRight className="ml-3 w-4 h-4" />
-                                    </Button>
-                                </Link>
-                                <div className="flex gap-3">
-                                    <a href="https://github.com/living-tuna" target="_blank" rel="noreferrer" aria-label="GitHub">
-                                        <Button variant="outline" size="icon" className="h-12 w-12 rounded-xl border-white/10 bg-white/5 hover:bg-primary hover:border-primary text-white transition-all">
-                                            <Github className="w-5 h-5" />
-                                        </Button>
-                                    </a>
-                                    <a href="https://in.linkedin.com/in/alfas-b-717054222" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                                        <Button variant="outline" size="icon" className="h-12 w-12 rounded-xl border-white/10 bg-white/5 hover:bg-blue-600 hover:border-blue-600 text-white transition-all">
-                                            <Linkedin className="w-5 h-5" />
-                                        </Button>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </FadeIn>
+        <FadeIn delay={0.1} className="mt-12 lg:mt-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+            <div className="relative mx-auto w-56 shrink-0 sm:w-64 lg:mx-0 lg:w-72">
+              <div className="rounded-full bg-gradient-to-br from-primary/50 via-primary/10 to-transparent p-1.5">
+                <div className="relative aspect-square overflow-hidden rounded-full border border-white/10 bg-black">
+                  <Image
+                    src={FOUNDER_DATA.avatar}
+                    alt={`${FOUNDER_DATA.name} — ${FOUNDER_DATA.role} at ${FOUNDER_DATA.company}`}
+                    fill
+                    sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 224px"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
             </div>
-        </section>
-    );
-};
 
-export default FounderHighlight;
+            <div className="min-w-0 text-center lg:text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                {FOUNDER_DATA.role}
+              </p>
+              <h3 className="mt-2 font-headline text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                {FOUNDER_DATA.name}
+              </h3>
+              <p className="mt-1.5 text-sm font-medium text-white/55">{FOUNDER_DATA.location}</p>
+
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/65 sm:text-[15px] lg:mx-0">
+                {FOUNDER_DATA.bio}
+              </p>
+
+              <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 lg:justify-start">
+                {quickSkills.map((skill, index) => (
+                  <li key={skill} className="flex items-center gap-4 text-[11px] font-medium text-white/60">
+                    {index > 0 ? (
+                      <span className="h-1 w-1 rounded-full bg-primary/70" aria-hidden />
+                    ) : null}
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <Link
+                  href="/founder"
+                  className="group inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#04120d] transition-colors hover:bg-white"
+                >
+                  Founder profile
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+
+                <a
+                  href="https://github.com/living-tuna"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Alfas B on GitHub"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <Github className="h-4 w-4" aria-hidden />
+                </a>
+                <a
+                  href="https://in.linkedin.com/in/alfas-b-717054222"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Alfas B on LinkedIn"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}

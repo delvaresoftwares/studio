@@ -29,18 +29,21 @@ export const FadeIn = ({
   );
 };
 
-// Container for staggered children animations
+// Container for staggered children animations. `as` lets list sections render
+// valid `ul`/`ol` markup while still animating each child.
 export const StaggerContainer = ({
   children,
   className,
   staggerDelay = 0.1,
   delayChildren = 0,
+  as = 'div',
   ...props
-}: HTMLMotionProps<"div"> & { staggerDelay?: number; delayChildren?: number }) => {
+}: HTMLMotionProps<"div"> & { staggerDelay?: number; delayChildren?: number; as?: 'div' | 'ul' | 'ol' }) => {
   const reduceMotion = useReducedMotion();
+  const Component = motion[as] as typeof motion.div;
 
   return (
-    <motion.div
+    <Component
       initial={reduceMotion ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
@@ -57,7 +60,7 @@ export const StaggerContainer = ({
       {...props}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 };
 
@@ -66,12 +69,14 @@ export const StaggerItem = ({
   children,
   className,
   y = 20,
+  as = 'div',
   ...props
-}: HTMLMotionProps<"div"> & { y?: number }) => {
+}: HTMLMotionProps<"div"> & { y?: number; as?: 'div' | 'li' }) => {
   const reduceMotion = useReducedMotion();
+  const Component = motion[as] as typeof motion.div;
 
   return (
-    <motion.div
+    <Component
       // No `initial` here on purpose: the parent StaggerContainer owns the
       // hidden/visible variant state and propagates it to these children.
       // Setting `initial` on the child breaks that propagation, leaving every
@@ -88,7 +93,7 @@ export const StaggerItem = ({
       {...props}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 };
 

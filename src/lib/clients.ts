@@ -28,6 +28,7 @@ export const clients: Client[] = [
     { name: 'Nature of the Divine', url: 'https://natureofthedivine.com', logo: '/assets/clients/logo.svg', relationship: 'client' },
     { name: 'Alien Hills', url: 'https://alienhills.shop', relationship: 'client' },
     { name: 'RiZa Hijabs', url: 'https://rizahijabs.com', logo: '/assets/clients/riza-logo.webp', relationship: 'client' },
+    { name: 'Spicy Keralam', url: 'https://spicykeralam.co.in', logo: '/assets/clients/spicy-keralam.webp', relationship: 'client' },
     { name: 'Pacha Mobiles', url: '', logo: '/assets/clients/pacha.jpeg', label: 'Delvare Client', relationship: 'client' },
     { name: 'Zufo', url: '', logo: '/assets/clients/zufo.webp', label: 'Delvare Client', relationship: 'client' },
     { name: 'Delvare', url: 'https://delvare.in', logo: '/assets/logo.png', relationship: 'own' },

@@ -25,10 +25,10 @@ const BlogCard = ({ post, variant = 'light', className }: BlogCardProps) => {
             href={`/blogs/${post.slug}`}
             aria-label={`Read ${post.title}`}
             className={cn(
-                'group flex h-full flex-col overflow-hidden rounded-[2rem] border transition-all duration-500 hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+                'group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2',
                 dark
                     ? 'bg-white/[0.04] border-white/10 hover:border-primary/40 hover:bg-white/[0.07]'
-                    : 'bg-white border-border/70 shadow-sm hover:border-primary/30 hover:shadow-2xl',
+                    : 'bg-white border-border/80 shadow-sm hover:border-primary-ink/25 hover:shadow-xl',
                 className
             )}
         >
@@ -41,13 +41,13 @@ const BlogCard = ({ post, variant = 'light', className }: BlogCardProps) => {
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary-ink backdrop-blur-sm">
+                <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-ink backdrop-blur-sm">
                     {post.category}
                 </span>
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <div className={cn('flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-[0.2em]', dark ? 'text-white/60' : 'text-muted-foreground')}>
+                <div className={cn('flex flex-wrap items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.14em]', dark ? 'text-white/60' : 'text-muted-foreground')}>
                     <span className="inline-flex items-center gap-1.5">
                         <CalendarDays className="h-3 w-3" /> {formatBlogDate(post.date)}
                     </span>
@@ -56,7 +56,7 @@ const BlogCard = ({ post, variant = 'light', className }: BlogCardProps) => {
                     </span>
                 </div>
 
-                <h3 className={cn('mt-4 font-headline text-xl sm:text-2xl font-black leading-tight tracking-tight transition-colors group-hover:text-primary-ink', dark ? 'text-white' : 'text-foreground')}>
+                <h3 className={cn('mt-4 font-headline text-xl font-bold leading-tight tracking-[-0.01em] transition-colors group-hover:text-primary-ink sm:text-2xl', dark ? 'text-white' : 'text-foreground')}>
                     {post.title}
                 </h3>
 
@@ -64,21 +64,21 @@ const BlogCard = ({ post, variant = 'light', className }: BlogCardProps) => {
                     {post.excerpt}
                 </p>
 
-                <div className={cn('mt-auto flex items-center justify-between gap-4 border-t pt-5', dark ? 'border-white/10' : 'border-border/70')}>
+                <div className={cn('mt-auto flex items-center justify-between gap-4 border-t pt-5', dark ? 'border-white/10' : 'border-border/80')}>
                     <span className="flex min-w-0 items-center gap-3">
                         <span className={cn('relative h-9 w-9 shrink-0 overflow-hidden rounded-full border', dark ? 'border-white/15' : 'border-border')}>
                             <Image src={post.author.avatar} alt={post.author.name} fill sizes="36px" className="object-cover" />
                         </span>
                         <span className="min-w-0">
-                            <span className={cn('flex items-center gap-1.5 truncate text-[11px] font-black uppercase tracking-wider', dark ? 'text-white' : 'text-foreground')}>
-                                <User className="h-3 w-3 shrink-0 text-primary" /> {post.author.name}
+                            <span className={cn('flex items-center gap-1.5 truncate text-[11px] font-semibold uppercase tracking-wider', dark ? 'text-white' : 'text-foreground')}>
+                                <User className={cn('h-3 w-3 shrink-0', dark ? 'text-primary' : 'text-primary-ink')} /> {post.author.name}
                             </span>
-                            <span className={cn('block truncate text-[10px] font-bold uppercase tracking-widest', dark ? 'text-white/60' : 'text-muted-foreground')}>
+                            <span className={cn('block truncate text-[10px] font-medium uppercase tracking-[0.14em]', dark ? 'text-white/60' : 'text-muted-foreground')}>
                                 {post.author.role}
                             </span>
                         </span>
                     </span>
-                    <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300 group-hover:bg-primary group-hover:text-white', dark ? 'bg-primary/15 text-primary' : 'bg-primary/10 text-primary-ink')}>
+                    <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300 group-hover:bg-primary-ink group-hover:text-white', dark ? 'bg-primary/15 text-primary' : 'bg-secondary text-primary-ink')}>
                         <ArrowUpRight className="h-4 w-4" />
                     </span>
                 </div>
