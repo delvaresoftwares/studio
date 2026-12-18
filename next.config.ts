@@ -20,7 +20,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Keep this list conservative: everything the site actually loads is
-    // same-origin, Next's inline bootstrap scripts, or Google Analytics.
+    // same-origin, Next's inline bootstrap scripts, Google Analytics, or
+    // Zoho PageSense.
     //
     // `unsafe-eval` is only needed by the dev server (HMR/turbopack). A
     // production build never evaluates strings, so it is omitted there.
@@ -32,6 +33,7 @@ const nextConfig: NextConfig = {
       isDev ? "'unsafe-eval'" : '',
       'https://www.googletagmanager.com',
       'https://www.google-analytics.com',
+      'https://*.pagesense.io',
     ]
       .filter(Boolean)
       .join(' ');
