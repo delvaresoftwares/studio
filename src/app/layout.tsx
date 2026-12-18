@@ -102,10 +102,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script
-          src="https://cdn-in.pagesense.io/js/60101271388/9b9625445013439b9174d0e3cd35a6af.js"
-          strategy="beforeInteractive"
-        />
+        {/* Zoho PageSense: raw <script> (not next/script) so the exact snippet
+            Zoho verifies is present in the initial HTML. */}
+        <script src="https://cdn-in.pagesense.io/js/60101271388/9b9625445013439b9174d0e3cd35a6af.js" />
         {/* Without JavaScript, scroll-triggered Framer Motion elements keep
             their initial inline opacity:0 and the content is invisible. */}
         <noscript>
