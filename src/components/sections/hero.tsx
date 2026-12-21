@@ -1,7 +1,6 @@
 'use client';
 
 import { ArrowRight, ArrowUpRight, BookOpen, LayoutDashboard, MessageCircle, Phone, Receipt } from 'lucide-react';
-import MouseTrackingArrow from '@/components/mouse-tracking-arrow';
 import { siteConfig } from '@/lib/site-config';
 import { smoothScrollTo } from '@/lib/smooth-scroll';
 import { useTrackClick } from '@/hooks/use-track-click';
@@ -104,9 +103,6 @@ const HeroSection = () => {
 
           {/* ————— Proof panel ————— */}
           <div className="relative">
-            {/* Signature mouse-tracking arrow, docked in the column gutter on desktop. */}
-            <MouseTrackingArrow className="left-[-4.75rem] top-1/2 hidden h-20 w-20 -translate-y-1/2 lg:grid" />
-
             <div
               aria-hidden
               className="absolute -inset-3 rounded-[1.35rem] bg-gradient-to-br from-primary-ink/[0.06] via-transparent to-transparent"
